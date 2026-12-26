@@ -24,6 +24,8 @@ python3 scripts/sync_static.py
 4. 在 `studio.html` 导入作品并审核。
 5. 执行 `python3 scripts/sync_static.py`，然后提交到 GitHub。
 
+平台发布素材位于 `publish/`，也可以用 `python3 scripts/export_platform_pack.py` 根据最新已发布作品重新生成。
+
 ## 目录
 
 - `index.html`、`app.js`、`styles.css` 组成公开 FEED

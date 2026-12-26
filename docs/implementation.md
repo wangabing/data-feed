@@ -10,6 +10,7 @@
 - 已发布内容导出为静态 `data/feed.json`
 - GitHub Pages Actions 部署
 - Codex 采集、分析和生成提示词模板
+- 第一条作品的知乎、小红书和微信公众号发布素材
 
 ## 接口
 
@@ -53,6 +54,10 @@ python3 scripts/sync_static.py
 3. 点击同步静态数据，或者执行同步脚本
 4. 提交 `data/feed.json` 和前端文件到 GitHub
 5. GitHub Actions 自动部署 GitHub Pages
+
+## 平台发布素材
+
+`publish/` 保存适合复制到各个平台的标题、正文和标签。当前版本先采用人工发布，避免依赖未确认的第三方登录或平台接口。后续可以在平台官方 API 和授权条件明确后增加适配器。
 
 ## 后续扩展
 
