@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101923" />
+    <meta name="description" content="Feed Atelier，一人运营的 AI 情报工作台。" />
+    <title>Feed Atelier · AI signal room</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Feed Atelier 首页"><span class="brand-mark">F</span><span>Feed Atelier</span></a>
+      <div class="topbar-meta"><span class="pulse"></span><span>AI signal room</span></div>
+    </header>
+    <main>
+      <section class="intro section-shell">
+        <p class="eyebrow">PERSONAL INTELLIGENCE FEED <span>／</span> 001</p>
+        <h1>把噪音，<em>变成下一步。</em></h1>
+        <p class="intro-copy">一个人的 AI 情报工作台。每条作品都从来源出发，经过判断、整理和表达，最后变成值得读完的一小段信号。</p>
+        <div class="intro-rail"><span>最新作品</span><span id="item-count">—</span><span class="rail-line"></span><span>滚动阅读</span></div>
+      </section>
+      <section class="feed section-shell" aria-label="Feed 作品列表">
+        <div class="section-heading"><span>作品流</span><span>SCROLL TO EXPLORE</span></div>
+        <div id="feed-list" class="feed-list" aria-live="polite"><div class="loading-card">正在加载信号<span>·</span><span>·</span><span>·</span></div></div>
+      </section>
+    </main>
+    <footer class="footer section-shell"><div><span class="brand-mark small">F</span> Feed Atelier</div><div>收集 · 判断 · 组织 · 发布</div></footer>
+    <script src="app.js"></script>
+  </body>
+</html>

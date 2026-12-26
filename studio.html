@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feed Atelier · Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .studio { max-width: 780px; margin: 0 auto; padding: 72px 20px; }
+      .studio h1 { font-size: clamp(44px, 8vw, 78px); }
+      .studio-copy { color: var(--muted); }
+      textarea { width: 100%; min-height: 380px; margin: 28px 0 14px; padding: 18px; resize: vertical; border: 1px solid var(--line); outline: none; color: var(--ink); background: var(--panel); font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+      textarea:focus { border-color: var(--signal); }
+      .studio-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .studio button, .studio .button { padding: 11px 16px; border: 1px solid var(--signal); color: var(--canvas); background: var(--signal); cursor: pointer; font-weight: 700; text-decoration: none; }
+      .studio button.secondary, .studio .button.secondary { color: var(--signal); background: transparent; }
+      #studio-status { min-height: 28px; margin-top: 20px; color: var(--signal); }
+    </style>
+  </head>
+  <body>
+    <header class="topbar"><a class="brand" href="./"><span class="brand-mark">F</span><span>Feed Atelier</span></a><div class="topbar-meta">LOCAL STUDIO</div></header>
+    <main class="studio">
+      <p class="eyebrow">CONTENT WORKBENCH <span>／</span> LOCAL ONLY</p>
+      <h1>把一条好想法，放进作品流。</h1>
+      <p class="studio-copy">将 Codex 根据 `prompts/generate-feed.md` 生成的 JSON 粘贴到这里。导入后默认保存为草稿，确认无误后可以发布并同步到公开 FEED。</p>
+      <textarea id="payload" spellcheck="false" placeholder="粘贴一条 FEED JSON 作品"></textarea>
+      <div class="studio-actions"><button id="import">导入草稿</button><button id="publish" class="secondary">发布并同步</button><a class="button secondary" href="./">返回 FEED</a></div>
+      <div id="studio-status" role="status"></div>
+    </main>
+    <script>
+      const payload = document.querySelector('#payload');
+      const status = document.querySelector('#studio-status');
+      async function post(path, body) {
+        const response = await fetch(path, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || '请求失败');
+        return result;
+      }
+      document.querySelector('#import').addEventListener('click', async () => {
+        try { const item = JSON.parse(payload.value); const result = await post('/api/feed', item); status.textContent = `已保存草稿：${result.title}`; payload.value = JSON.stringify(result, null, 2); }
+        catch (error) { status.textContent = `导入失败：${error.message}`; }
+      });
+      document.querySelector('#publish').addEventListener('click', async () => {
+        try { const item = JSON.parse(payload.value); const saved = await post('/api/feed', {...item, status: 'published'}); await post(`/api/publish/${encodeURIComponent(saved.slug)}`); await post('/api/sync'); status.textContent = `已发布并同步：${saved.title}`; }
+        catch (error) { status.textContent = `发布失败：${error.message}`; }
+      });
+    </script>
+  </body>
+</html>

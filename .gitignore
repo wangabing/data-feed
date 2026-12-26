@@ -28,7 +28,14 @@ go.work.sum
 
 # env file
 .env
+.env.*
+!.env.example
+
+# Local Feed Atelier data
+data/feed.sqlite3
+data/feed.sqlite3-*
+__pycache__/
 
 # Editor/IDE
-# .idea/
+.idea/
 # .vscode/
